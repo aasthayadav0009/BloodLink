@@ -9,6 +9,7 @@
   /* Backgrounds */
   --color-page: #fef2f2;
   --color-card: #ffffff;
+  --color-overlay: rgb(0 0 0 / 0.4);
 
   /* Text colors */
   --color-heading: #1f2937;
@@ -17,9 +18,18 @@
   --color-on-primary: #ffffff;
   --color-on-primary-soft: #fecaca;
 
-  /* Borders and errors */
+  /* Borders */
   --color-border: #d1d5db;
+
+  /* Status colors */
   --color-danger: #ef4444;
+  --color-danger-soft: #fee2e2;
+  --color-success: #16a34a;
+  --color-success-soft: #dcfce7;
+  --color-warning: #d97706;
+  --color-warning-soft: #fef3c7;
+  --color-info: #2563eb;
+  --color-info-soft: #dbeafe;
 
   /* Animations */
   --animate-fade-up: fade-up 0.7s ease-out both;

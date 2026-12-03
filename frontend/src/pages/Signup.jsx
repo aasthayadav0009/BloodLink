@@ -1,9 +1,90 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
 function Signup() {
-  const inputClass =
-    'w-full px-4 py-2 border border-border rounded-lg outline-none transition focus:ring-2 focus:ring-primary-focus'
+  const [formData, setFormData] = useState({
+    fullName: '',
+    email: '',
+    phone: '',
+    bloodGroup: '',
+    password: '',
+    confirmPassword: '',
+  })
+  const [errors, setErrors] = useState({})
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value })
+    setErrors({ ...errors, [e.target.name]: '' })
+  }
+
+  // ---------- TASK 1: Registration Validation ----------
+  const validate = () => {
+    const newErrors = {}
+
+    // Full Name
+    if (!formData.fullName.trim()) {
+      newErrors.fullName = 'Full name is required'
+    } else if (formData.fullName.trim().length < 3) {
+      newErrors.fullName = 'Name must be at least 3 characters'
+    } else if (!/^[A-Za-z\s]+$/.test(formData.fullName.trim())) {
+      newErrors.fullName = 'Name can contain only letters and spaces'
+    }
+
+    // Email
+    if (!formData.email.trim()) {
+      newErrors.email = 'Email is required'
+    } else if (!/^\S+@\S+\.\S+$/.test(formData.email)) {
+      newErrors.email = 'Enter a valid email address'
+    }
+
+    // Phone
+    if (!formData.phone.trim()) {
+      newErrors.phone = 'Phone number is required'
+    } else if (!/^[6-9]\d{9}$/.test(formData.phone)) {
+      newErrors.phone = 'Enter a valid 10-digit mobile number'
+    }
+
+    // Blood Group
+    if (!formData.bloodGroup) {
+      newErrors.bloodGroup = 'Please select your blood group'
+    }
+
+    // Password
+    if (!formData.password) {
+      newErrors.password = 'Password is required'
+    } else if (formData.password.length < 6) {
+      newErrors.password = 'Password must be at least 6 characters'
+    } else if (!/(?=.*[A-Za-z])(?=.*\d)/.test(formData.password)) {
+      newErrors.password = 'Password must contain a letter and a number'
+    }
+
+    // Confirm Password
+    if (!formData.confirmPassword) {
+      newErrors.confirmPassword = 'Please confirm your password'
+    } else if (formData.confirmPassword !== formData.password) {
+      newErrors.confirmPassword = 'Passwords do not match'
+    }
+
+    return newErrors
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    const validationErrors = validate()
+    setErrors(validationErrors)
+
+    if (Object.keys(validationErrors).length === 0) {
+      console.log('Registration data:', formData)
+      alert('Registration form is valid!')
+    }
+  }
+
+  const inputClass = (field) =>
+    `w-full px-4 py-2 border rounded-lg outline-none transition focus:ring-2 focus:ring-primary-focus ${
+      errors[field] ? 'border-danger' : 'border-border'
+    }`
   const labelClass = 'block text-sm font-medium text-label mb-1'
+  const errorClass = 'text-danger text-sm mt-1 animate-fade-in'
 
   return (
     <div className="min-h-screen grid lg:grid-cols-2 bg-page">
@@ -39,25 +120,59 @@ function Signup() {
             Join BloodLink and start saving lives
           </p>
 
-          <form className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+          >
             <div className="sm:col-span-2 animate-fade-up [animation-delay:200ms]">
               <label className={labelClass}>Full Name</label>
-              <input type="text" placeholder="Enter your full name" className={inputClass} />
+              <input
+                type="text"
+                name="fullName"
+                value={formData.fullName}
+                onChange={handleChange}
+                placeholder="Enter your full name"
+                className={inputClass('fullName')}
+              />
+              {errors.fullName && <p className={errorClass}>{errors.fullName}</p>}
             </div>
 
             <div className="animate-fade-up [animation-delay:250ms]">
               <label className={labelClass}>Email</label>
-              <input type="email" placeholder="you@example.com" className={inputClass} />
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="you@example.com"
+                className={inputClass('email')}
+              />
+              {errors.email && <p className={errorClass}>{errors.email}</p>}
             </div>
 
             <div className="animate-fade-up [animation-delay:300ms]">
               <label className={labelClass}>Phone Number</label>
-              <input type="tel" placeholder="10-digit mobile number" className={inputClass} />
+              <input
+                type="tel"
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                maxLength={10}
+                placeholder="10-digit mobile number"
+                className={inputClass('phone')}
+              />
+              {errors.phone && <p className={errorClass}>{errors.phone}</p>}
             </div>
 
             <div className="sm:col-span-2 animate-fade-up [animation-delay:350ms]">
               <label className={labelClass}>Blood Group</label>
-              <select className={`${inputClass} bg-card`}>
+              <select
+                name="bloodGroup"
+                value={formData.bloodGroup}
+                onChange={handleChange}
+                className={`${inputClass('bloodGroup')} bg-card`}
+              >
                 <option value="">Select blood group</option>
                 <option>A+</option>
                 <option>A-</option>
@@ -68,16 +183,35 @@ function Signup() {
                 <option>O+</option>
                 <option>O-</option>
               </select>
+              {errors.bloodGroup && <p className={errorClass}>{errors.bloodGroup}</p>}
             </div>
 
             <div className="animate-fade-up [animation-delay:400ms]">
               <label className={labelClass}>Password</label>
-              <input type="password" placeholder="Create a password" className={inputClass} />
+              <input
+                type="password"
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
+                placeholder="Create a password"
+                className={inputClass('password')}
+              />
+              {errors.password && <p className={errorClass}>{errors.password}</p>}
             </div>
 
             <div className="animate-fade-up [animation-delay:450ms]">
               <label className={labelClass}>Confirm Password</label>
-              <input type="password" placeholder="Re-enter your password" className={inputClass} />
+              <input
+                type="password"
+                name="confirmPassword"
+                value={formData.confirmPassword}
+                onChange={handleChange}
+                placeholder="Re-enter your password"
+                className={inputClass('confirmPassword')}
+              />
+              {errors.confirmPassword && (
+                <p className={errorClass}>{errors.confirmPassword}</p>
+              )}
             </div>
 
             <button
