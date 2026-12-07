@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Sidebar from '../common/Sidebar'
+import Profile from '../common/Profile'
 
 function PatientDashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -72,103 +73,110 @@ function PatientDashboard() {
 
         {/* Page content */}
         <main className="p-4 sm:p-6">
-          <div className="mb-6 animate-fade-down">
-            <h3 className="text-2xl font-bold text-heading">Welcome back 👋</h3>
-            <p className="text-muted text-sm mt-1">
-              Here is a quick look at your blood requests.
-            </p>
-          </div>
-
-          {/* Stat cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
-            {stats.map((item, index) => (
-              <div
-                key={item.title}
-                style={{ animationDelay: `${index * 100}ms` }}
-                className="bg-card rounded-xl shadow p-5 flex items-center justify-between transition hover:-translate-y-1 hover:shadow-lg animate-fade-up"
-              >
-                <div>
-                  <p className="text-muted text-sm">{item.title}</p>
-                  <p className="text-3xl font-bold text-heading mt-1">{item.value}</p>
-                </div>
-                <div className="w-12 h-12 rounded-full bg-page flex items-center justify-center text-2xl">
-                  {item.icon}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Requests table + side cards */}
-          <div className="grid lg:grid-cols-3 gap-6">
-            <div
-              style={{ animationDelay: '400ms' }}
-              className="lg:col-span-2 bg-card rounded-xl shadow p-5 animate-fade-up"
-            >
-              <h4 className="text-lg font-semibold text-heading mb-4">Recent Requests</h4>
-
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm text-left">
-                  <thead>
-                    <tr className="text-muted border-b border-border">
-                      <th className="py-2 pr-4 font-medium">Request ID</th>
-                      <th className="py-2 pr-4 font-medium">Blood Group</th>
-                      <th className="py-2 pr-4 font-medium">Units</th>
-                      <th className="py-2 pr-4 font-medium">Date</th>
-                      <th className="py-2 font-medium">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {requests.map((req) => (
-                      <tr key={req.id} className="border-b border-border last:border-0">
-                        <td className="py-3 pr-4 text-heading font-medium">{req.id}</td>
-                        <td className="py-3 pr-4 text-primary font-semibold">{req.group}</td>
-                        <td className="py-3 pr-4 text-label">{req.units}</td>
-                        <td className="py-3 pr-4 text-label whitespace-nowrap">{req.date}</td>
-                        <td className="py-3">
-                          <span
-                            className={`px-3 py-1 rounded-full text-xs font-semibold ${statusStyle[req.status]}`}
-                          >
-                            {req.status}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div className="space-y-6">
-              <div
-                style={{ animationDelay: '500ms' }}
-                className="bg-primary text-on-primary rounded-xl shadow p-5 animate-fade-up"
-              >
-                <h4 className="text-lg font-semibold">Need blood urgently?</h4>
-                <p className="text-on-primary-soft text-sm mt-2">
-                  Create a new request and nearby donors will be notified.
+          {activeMenu === 'Profile' ? (
+            <Profile role="Patient" />
+          ) : (
+            <>
+              <div className="mb-6 animate-fade-down">
+                <h3 className="text-2xl font-bold text-heading">Welcome back 👋</h3>
+                <p className="text-muted text-sm mt-1">
+                  Here is a quick look at your blood requests.
                 </p>
-                <button className="mt-4 w-full bg-card text-primary font-semibold py-2 rounded-lg transition hover:-translate-y-0.5 active:scale-95">
-                  Request Blood
-                </button>
               </div>
 
-              <div
-                style={{ animationDelay: '600ms' }}
-                className="bg-card rounded-xl shadow p-5 animate-fade-up"
-              >
-                <h4 className="text-lg font-semibold text-heading">My Blood Group</h4>
-                <div className="mt-3 flex items-center gap-4">
-                  <div className="w-16 h-16 rounded-full bg-page text-primary text-2xl font-bold flex items-center justify-center animate-float">
-                    O+
+              {/* Stat cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+                {stats.map((item, index) => (
+                  <div
+                    key={item.title}
+                    style={{ animationDelay: `${index * 100}ms` }}
+                    className="bg-card rounded-xl shadow p-5 flex items-center justify-between transition hover:-translate-y-1 hover:shadow-lg animate-fade-up"
+                  >
+                    <div>
+                      <p className="text-muted text-sm">{item.title}</p>
+                      <p className="text-3xl font-bold text-heading mt-1">{item.value}</p>
+                    </div>
+                    <div className="w-12 h-12 rounded-full bg-page flex items-center justify-center text-2xl">
+                      {item.icon}
+                    </div>
                   </div>
-                  <p className="text-muted text-sm">
-                    Keep your profile updated so donors can find you easily.
-                  </p>
+                ))}
+              </div>
+
+              {/* Requests table + side cards */}
+              <div className="grid lg:grid-cols-3 gap-6">
+                <div
+                  style={{ animationDelay: '400ms' }}
+                  className="lg:col-span-2 bg-card rounded-xl shadow p-5 animate-fade-up"
+                >
+                  <h4 className="text-lg font-semibold text-heading mb-4">Recent Requests</h4>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm text-left">
+                      <thead>
+                        <tr className="text-muted border-b border-border">
+                          <th className="py-2 pr-4 font-medium">Request ID</th>
+                          <th className="py-2 pr-4 font-medium">Blood Group</th>
+                          <th className="py-2 pr-4 font-medium">Units</th>
+                          <th className="py-2 pr-4 font-medium">Date</th>
+                          <th className="py-2 font-medium">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {requests.map((req) => (
+                          <tr key={req.id} className="border-b border-border last:border-0">
+                            <td className="py-3 pr-4 text-heading font-medium">{req.id}</td>
+                            <td className="py-3 pr-4 text-primary font-semibold">{req.group}</td>
+                            <td className="py-3 pr-4 text-label">{req.units}</td>
+                            <td className="py-3 pr-4 text-label whitespace-nowrap">{req.date}</td>
+                            <td className="py-3">
+                              <span
+                                className={`px-3 py-1 rounded-full text-xs font-semibold ${statusStyle[req.status]}`}
+                              >
+                                {req.status}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div className="space-y-6">
+                  <div
+                    style={{ animationDelay: '500ms' }}
+                    className="bg-primary text-on-primary rounded-xl shadow p-5 animate-fade-up"
+                  >
+                    <h4 className="text-lg font-semibold">Need blood urgently?</h4>
+                    <p className="text-on-primary-soft text-sm mt-2">
+                      Create a new request and nearby donors will be notified.
+                    </p>
+                    <button className="mt-4 w-full bg-card text-primary font-semibold py-2 rounded-lg transition hover:-translate-y-0.5 active:scale-95">
+                      Request Blood
+                    </button>
+                  </div>
+
+                  <div
+                    style={{ animationDelay: '600ms' }}
+                    className="bg-card rounded-xl shadow p-5 animate-fade-up"
+                  >
+                    <h4 className="text-lg font-semibold text-heading">My Blood Group</h4>
+                    <div className="mt-3 flex items-center gap-4">
+                      <div className="w-16 h-16 rounded-full bg-page text-primary text-2xl font-bold flex items-center justify-center animate-float">
+                        O+
+                      </div>
+                      <p className="text-muted text-sm">
+                        Keep your profile updated so donors can find you easily.
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
+            </>
+          )}
         </main>
+
       </div>
     </div>
   )
